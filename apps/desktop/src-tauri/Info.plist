@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>NSMicrophoneUsageDescription</key>
+  <string>Murmur captures your voice locally on your Mac for 100% offline speech-to-text dictation. Audio never leaves your device.</string>
+  <key>NSAppleEventsUsageDescription</key>
+  <string>Murmur reads the active app and window title locally to improve spelling accuracy and paste transcripts into your cursor.</string>
+</dict>
+</plist>

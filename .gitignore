@@ -1,3 +1,6 @@
 target/
 examples/
 Cargo.lock
+node_modules/
+apps/desktop/ui/dist/
+apps/desktop/src-tauri/gen/

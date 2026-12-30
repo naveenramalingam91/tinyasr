@@ -34,7 +34,9 @@ members = [
     "crates/murmur-postprocess",
     "crates/murmur-store",
     "crates/murmur-engine",
+    "crates/murmur-desktop-os",
     "crates/murmur-cli",
+    "apps/desktop/src-tauri",
 ]
 exclude = ["web/wasm"]
 

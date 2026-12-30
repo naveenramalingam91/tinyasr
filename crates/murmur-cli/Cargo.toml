@@ -12,6 +12,7 @@ path = "src/main.rs"
 [dependencies]
 clap = { version = "4", features = ["derive"] }
 murmur-audio = { path = "../murmur-audio" }
+murmur-desktop-os = { path = "../murmur-desktop-os" }
 murmur-engine = { path = "../murmur-engine" }
 murmur-models = { path = "../murmur-models" }
 murmur-postprocess = { path = "../murmur-postprocess" }

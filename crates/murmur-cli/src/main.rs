@@ -103,6 +103,16 @@ enum Commands {
         #[arg(long)]
         stats: bool,
     },
+    /// Toggle dictation on a running Murmur Desktop app (bind to any hotkey or foot pedal).
+    Toggle,
+    /// Start dictation on a running Murmur Desktop app.
+    Start,
+    /// Stop dictation and paste result on a running Murmur Desktop app.
+    Stop,
+    /// Cancel active dictation on a running Murmur Desktop app.
+    Cancel,
+    /// Query status of a running Murmur Desktop app.
+    Status,
 }
 
 #[derive(Subcommand)]
@@ -461,6 +471,24 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 for h in items {
                     println!("#{} [{} | {}ms] {}", h.id, h.language, h.duration_ms, h.clean_text);
                 }
+            }
+        }
+
+        Commands::Toggle | Commands::Start | Commands::Stop | Commands::Cancel | Commands::Status => {
+            use murmur_desktop_os::ipc::{ControlCommand, default_ipc_endpoint, send_control_command};
+            let cmd = match cli.command {
+                Commands::Toggle => ControlCommand::Toggle,
+                Commands::Start => ControlCommand::Start,
+                Commands::Stop => ControlCommand::Stop,
+                Commands::Cancel => ControlCommand::Cancel,
+                Commands::Status => ControlCommand::Status,
+                _ => unreachable!(),
+            };
+            let ep = default_ipc_endpoint();
+            let resp = send_control_command(&ep, cmd)?;
+            println!("[{}] {}", resp.state, resp.message);
+            if !resp.ok {
+                std::process::exit(1);
             }
         }
     }
