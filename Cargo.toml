@@ -24,3 +24,17 @@ opt-level = 3
 lto = "thin"
 codegen-units = 1
 panic = "abort"
+
+[workspace]
+resolver = "3"
+members = [
+    ".",
+    "crates/murmur-audio",
+    "crates/murmur-models",
+    "crates/murmur-postprocess",
+    "crates/murmur-store",
+    "crates/murmur-engine",
+    "crates/murmur-cli",
+]
+exclude = ["web/wasm"]
+

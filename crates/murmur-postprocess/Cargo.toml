@@ -1,0 +1,9 @@
+[package]
+name = "murmur-postprocess"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+description = "Tier 1 zero-latency offline dictation cleanup: filler removal, stutter collapse, personal dictionary, voice snippets, spoken commands, and app-aware formatting."
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }

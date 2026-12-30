@@ -1,0 +1,15 @@
+[package]
+name = "murmur-engine"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+description = "Core offline dictation engine for Murmur: live streaming tinyasr sessions, progressive tinylid auto-language switching with PCM replay, context biasing, and Tier 1 cleanup."
+
+[dependencies]
+tinyasr = { path = "../.." }
+murmur-audio = { path = "../murmur-audio" }
+murmur-models = { path = "../murmur-models" }
+murmur-postprocess = { path = "../murmur-postprocess" }
+murmur-store = { path = "../murmur-store" }
+serde = { version = "1", features = ["derive"] }
+thiserror = "2"

@@ -1,0 +1,8 @@
+[package]
+name = "murmur-audio"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+description = "Audio resampling, RMS level metering, PCM ring buffering, and WAV I/O for Murmur offline dictation."
+
+[dependencies]
